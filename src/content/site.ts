@@ -83,7 +83,7 @@ export const products: Product[] = [
     short: "For soups, curries and noodles. Holds hot food, hands cool.",
     forWhat: "Soups, curries, noodles and rice bowls.",
     status: "Available",
-    image: "/images/bowls-stacked-salad.jpg",
+    image: "/images/bowls-stacked-salad-lit.jpg",
     imageAlt: "Resydue bowls stacked beside an open bowl of salad with a fitted lid",
     homeSpecs: ["Made from sugarcane bagasse", "Holds [X]°C food for [X] hours", "Sizes: 250 to 1,000 ml, with lids"],
     specs: [
@@ -102,7 +102,7 @@ export const products: Product[] = [
     short: "For burgers, biryani and meal boxes. Rides well, stacks tight.",
     forWhat: "Burgers, wraps, biryani and meal boxes.",
     status: "Available",
-    image: "/images/clamshell-open-meal.jpg",
+    image: "/images/clamshell-open-meal-lit.jpg",
     imageAlt: "Open three-compartment Resydue box holding sandwiches, fries and falafel",
     homeSpecs: ["Tested for [X] minutes in transit", "Single, 2 or 3 compartments"],
     specs: [
@@ -119,7 +119,7 @@ export const products: Product[] = [
     short: "For hot drinks and cold. A lid that actually fits.",
     forWhat: "Hot and cold drinks.",
     status: "[Available / In development]",
-    image: "/images/cup-in-hand.jpg",
+    image: "/images/cup-in-hand-lit.jpg",
     imageAlt: "A hand holding a plain white Resydue cup",
     homeSpecs: ["Lining: no plastic", "Bagasse lids for 200, 250 and 350 ml cups"],
     specs: [
@@ -135,7 +135,7 @@ export const products: Product[] = [
     short: "For thalis, combos and corporate meals. A compartment for every dish.",
     forWhat: "Thalis, combos, corporate meals and school lunches.",
     status: "Available",
-    image: "/images/tray-held-curry-rice.jpg",
+    image: "/images/tray-held-curry-rice-lit.jpg",
     imageAlt: "A compartment tray of curry, rice and salad held over a stack of Resydue trays",
     homeSpecs: ["3, 4, 5 or 8 compartments, with lids"],
     specs: [

@@ -25,7 +25,7 @@ export default function OwnersPage() {
         aside={
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-cell-lg)] bg-terra">
             <Image
-              src="/images/tray-held-curry-rice.jpg"
+              src="/images/tray-held-curry-rice-lit.jpg"
               alt="A Resydue tray of curry and rice being carried"
               fill
               preload
