@@ -23,8 +23,8 @@ function rng(seed: number) {
 const W = 400;
 const H = 300;
 const FOOD_TOP = 22;
-const BAR_Y = 112; // barrier top
-const BAR_H = 20;
+const BAR_Y = 104; // barrier top
+const BAR_H = 32; // thick on purpose: this band is the whole point of the comparison
 const PAPER_Y = BAR_Y + BAR_H;
 
 const fibres = (() => {
@@ -78,9 +78,9 @@ function Section({ kind, stage }: { kind: Kind; stage: Stage }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
       <defs>
-        <pattern id={`film-${kind}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <rect width="8" height="8" fill="#f3e9dc" />
-          <rect width="3" height="8" fill="#e2cba2" opacity=".6" />
+        <pattern id={`film-${kind}`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="9" height="9" fill="#f3e9dc" />
+          <rect width="3" height="9" fill="#010101" opacity=".22" />
         </pattern>
         <pattern id={`coat-${kind}`} width="8" height="8" patternUnits="userSpaceOnUse">
           <rect width="8" height="8" fill="#ce8a39" />
@@ -135,26 +135,49 @@ function Section({ kind, stage }: { kind: Kind; stage: Stage }) {
           />
         );
       })}
-      {typical ? (
-        <rect x="0" y={BAR_Y} width={W} height="2" fill="#f3e9dc" style={{ ...t(0), opacity: composted ? 0 : 1 }} />
-      ) : null}
+      {/* crisp edges so the band reads as its own layer */}
+      <g style={{ ...t(0), opacity: composted ? 0 : 1 }}>
+        <rect x="0" y={BAR_Y - 1} width={W} height="2" fill={typical ? "#f3e9dc" : "#e2cba2"} />
+        <rect x="0" y={PAPER_Y - 1} width={W} height="2" fill={typical ? "#f3e9dc" : "#a44819"} opacity={typical ? 1 : 0.5} />
+      </g>
     </svg>
   );
 }
 
 /** Label pinned to a layer: a short rule from the left edge, then a pill. */
-function Tag({ top, children, tone = "linen", show = true }: { top: string; children: ReactNode; tone?: "linen" | "gold" | "alert"; show?: boolean }) {
-  const toneCls =
-    tone === "gold" ? "bg-gold text-ink" : tone === "alert" ? "bg-linen text-ink ring-2 ring-terra" : "bg-linen/90 text-ink";
+/**
+ * Label pinned to a layer. "quiet" is for the layers both boxes share (food, paper);
+ * "key" is for the one layer that differs, so the eye lands there first.
+ */
+function Tag({ top, children, tone = "quiet", show = true }: { top: string; children: ReactNode; tone?: "quiet" | "key"; show?: boolean }) {
+  const key = tone === "key";
   return (
     <span
-      className="pointer-events-none absolute left-0 flex -translate-y-1/2 items-center transition-[opacity,transform] duration-500 ease-[var(--ease-out-strong)]"
+      className="pointer-events-none absolute left-0 flex -translate-y-1/2 items-center transition-[opacity,transform,top] duration-500 ease-[var(--ease-out-strong)]"
       style={{ top, opacity: show ? 1 : 0, transform: `translateY(-50%) translateX(${show ? 0 : -6}px)` }}
     >
-      <i aria-hidden className="block h-px w-4 bg-linen/70 sm:w-6" />
-      <span className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.72rem] font-semibold shadow-[0_4px_14px_-6px_rgb(1_1_1/0.6)] sm:text-[0.8rem] ${toneCls}`}>
+      <i aria-hidden className={`block h-px w-4 sm:w-6 ${key ? "bg-linen" : "bg-linen/50"}`} />
+      <span
+        className={`flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold ${
+          key
+            ? "bg-ink px-3 py-1.5 text-[0.8rem] text-linen shadow-[0_6px_18px_-6px_rgb(1_1_1/0.8)] ring-1 ring-linen/25 sm:text-[0.92rem]"
+            : "bg-linen/75 px-2.5 py-0.5 text-[0.7rem] text-ink/75 sm:text-[0.76rem]"
+        }`}
+      >
         {children}
       </span>
+    </span>
+  );
+}
+
+/** Round badge: a cross for the plastic-lined box, a tick for Resydue. */
+function Mark({ good, size = "sm" }: { good: boolean; size?: "sm" | "lg" }) {
+  const box = size === "lg" ? "size-6 sm:size-7" : "size-[1.1rem]";
+  return (
+    <span aria-hidden className={`grid shrink-0 place-items-center rounded-full ${box} ${good ? "bg-gold text-ink" : "bg-terra text-linen"}`}>
+      <svg viewBox="0 0 12 12" className="size-[55%]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        {good ? <path d="M2.5 6.4 5 8.8 9.6 3.4" /> : <path d="M3 3l6 6M9 3l-6 6" />}
+      </svg>
     </span>
   );
 }
@@ -174,40 +197,38 @@ function Card({ kind, stage }: { kind: Kind; stage: Stage }) {
 
   return (
     <figure className="flex flex-col">
-      <figcaption className="mb-3 flex items-center justify-between gap-3">
-        <span
-          className={`rounded-full px-3 py-1.5 text-[0.78rem] font-semibold ${
-            typical ? "bg-linen/10 text-linen ring-1 ring-inset ring-linen/20" : "bg-gold text-ink"
-          }`}
-        >
+      <figcaption className="mb-4">
+        <span className="flex items-center gap-2.5 text-[1.2rem] font-bold leading-tight tracking-[-0.02em] text-linen sm:text-[1.4rem]">
+          <Mark good={!typical} size="lg" />
           {typical ? "A typical “paper” box" : "Resydue"}
         </span>
+        <span aria-live="polite" className="mt-1.5 block min-h-[2.7em] text-[0.95rem] leading-snug text-linen/85">
+          {verdict}
+        </span>
       </figcaption>
-      <div className={`relative aspect-[4/3] overflow-hidden rounded-[var(--radius-cell)] ${typical ? "bg-[#141412]" : "bg-olive/60"}`}>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-cell)] bg-[#141412]">
         <Section kind={kind} stage={stage} />
-        <Tag top={pct(FOOD_TOP + 48)} show={!composted}>
+        <Tag top={pct(FOOD_TOP + 46)} show={!composted}>
           Hot, oily food
         </Tag>
         {typical ? (
-          <Tag top={composted ? pct(BAR_Y + 92) : pct(BAR_Y + BAR_H / 2)} tone="alert">
-            <i aria-hidden className="size-2 rounded-full bg-terra" />
+          <Tag top={composted ? pct(BAR_Y + 92) : pct(BAR_Y + BAR_H / 2)} tone="key">
+            <Mark good={false} />
             {composted ? "Plastic film, still here" : "Plastic film"}
           </Tag>
         ) : (
-          <Tag top={composted ? pct(BAR_Y + 60) : pct(BAR_Y + BAR_H / 2)} tone="gold">
+          <Tag top={composted ? pct(BAR_Y + 60) : pct(BAR_Y + BAR_H / 2)} tone="key">
+            <Mark good />
             {composted ? "No film left" : "Bio-based coating"}
           </Tag>
         )}
-        <Tag top={pct(PAPER_Y + 82)} show={!composted}>
+        <Tag top={pct(PAPER_Y + (H - PAPER_Y) / 2)} show={!composted}>
           Paper fibre
         </Tag>
-        <Tag top={pct(PAPER_Y + 150)} show={composted}>
+        <Tag top={pct(H - 30)} show={composted}>
           Broken down into soil
         </Tag>
       </div>
-      <p aria-live="polite" className="mt-3 min-h-[2.8em] text-[0.95rem] leading-snug text-linen/75">
-        {verdict}
-      </p>
     </figure>
   );
 }
@@ -229,8 +250,8 @@ function WallCue() {
 }
 
 /** How long each state holds before the loop moves on (ms). A click restarts with a longer hold. */
-const HOLD: Record<Stage, number> = { use: 3000, compost: 3000 };
-const HOLD_AFTER_CLICK = 4500;
+const HOLD: Record<Stage, number> = { use: 5500, compost: 4500 };
+const HOLD_AFTER_CLICK = 6000;
 
 export function LiningSpecimen() {
   const [stage, setStage] = useState<Stage>("use");
@@ -282,7 +303,10 @@ export function LiningSpecimen() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <WallCue />
-          <p className="max-w-[22ch] text-[0.95rem] font-semibold leading-snug text-linen/80">A slice through the wall, where food touches the pack.</p>
+          <p className="max-w-[26ch] text-[0.95rem] leading-snug text-linen/70">
+            <span className="block font-semibold text-linen">Same food. Same paper.</span>
+            The difference is the thin layer in between.
+          </p>
         </div>
         <div role="radiogroup" aria-label="Show the wall" className="relative grid shrink-0 grid-cols-2 rounded-full bg-linen/10 p-1 ring-1 ring-inset ring-linen/15">
           <span

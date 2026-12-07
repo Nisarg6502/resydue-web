@@ -16,13 +16,22 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.resydue.com").replace(/\/$/, ""),
   tagline: "What's left, made to hold.",
   contact: {
+    // Which of the two catalogue numbers is on WhatsApp is still to be confirmed.
     whatsapp: "[number]",
     email: "[address]",
-    phone: "[number]",
-    location: "[location]",
-    regions: "[regions]",
+    phones: ["+91 78999 33077", "+91 95793 21340"],
+    location: "Karnataka, India",
+    regions: "restaurants, cafés, bakeries and cloud kitchens across India, and buyers abroad",
+  },
+  company: {
+    legalName: "Skyharbour Impex Private Limited",
+    gstin: "29ABLCS2303K1Z4",
+    iec: "ABLCS2303K",
   },
 } as const;
+
+/** "+91 78999 33077" → "tel:+917899933077" */
+export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
 
 export const nav = [
   { href: "/products", label: "Range" },
@@ -76,9 +85,12 @@ export const products: Product[] = [
     status: "Available",
     image: "/images/bowls-stacked-salad.jpg",
     imageAlt: "Resydue bowls stacked beside an open bowl of salad with a fitted lid",
-    homeSpecs: ["Made from [material]", "Holds [X]°C food for [X] hours", "Sizes: [X, Y, Z ml]"],
+    homeSpecs: ["Made from sugarcane bagasse", "Holds [X]°C food for [X] hours", "Sizes: 250 to 1,000 ml, with lids"],
     specs: [
-      { label: "Sizes", value: "[X ml / Y ml / Z ml]" },
+      { label: "Material", value: "Sugarcane bagasse" },
+      { label: "Sizes", value: "250 / 350 / 500 / 750 / 1,000 ml" },
+      { label: "Dip bowls", value: "60 ml and 120 ml" },
+      { label: "Lid", value: "Included with every bowl" },
       { label: "Heat tolerance", value: "Up to [X]°C" },
       { label: "Microwave safe", value: "[yes / no]" },
       { label: "Lid fit", value: "[snap / press]" },
@@ -92,9 +104,11 @@ export const products: Product[] = [
     status: "Available",
     image: "/images/clamshell-open-meal.jpg",
     imageAlt: "Open three-compartment Resydue box holding sandwiches, fries and falafel",
-    homeSpecs: ["Tested for [X] minutes in transit", "Compartments: [yes / no]"],
+    homeSpecs: ["Tested for [X] minutes in transit", "Single, 2 or 3 compartments"],
     specs: [
-      { label: "Sizes", value: "[list]" },
+      { label: "Material", value: "Sugarcane bagasse" },
+      { label: "Sizes", value: "6″ × 6″ to 10″ × 6″, 400 to 1,500 ml" },
+      { label: "Compartments", value: "Single, 2 or 3" },
       { label: "Grease resistance", value: "[rating]" },
       { label: "Transit test", value: "[X] minutes, [result]" },
     ],
@@ -107,24 +121,28 @@ export const products: Product[] = [
     status: "[Available / In development]",
     image: "/images/cup-in-hand.jpg",
     imageAlt: "A hand holding a plain white Resydue cup",
-    homeSpecs: ["Lining: no plastic", "Sizes: [list]"],
+    homeSpecs: ["Lining: no plastic", "Bagasse lids for 200, 250 and 350 ml cups"],
     specs: [
       { label: "Hot hold time", value: "[X] minutes" },
-      { label: "Lid", value: "[sip / flat]" },
-      { label: "Sizes", value: "[list]" },
+      { label: "Lid", value: "Sipper lid, or flat lid with straw slot" },
+      { label: "Lid sizes", value: "73, 80 and 90 mm (200, 250 and 350 ml cups)" },
+      { label: "Cup sizes", value: "[list]" },
     ],
   },
   {
     slug: "tray",
     name: "Resydue Tray",
-    short: "For starters, sides and takeaway platters.",
-    forWhat: "Starters, sides and takeaway platters.",
-    status: "[Status]",
+    short: "For thalis, combos and corporate meals. A compartment for every dish.",
+    forWhat: "Thalis, combos, corporate meals and school lunches.",
+    status: "Available",
     image: "/images/tray-held-curry-rice.jpg",
     imageAlt: "A compartment tray of curry, rice and salad held over a stack of Resydue trays",
-    homeSpecs: [],
+    homeSpecs: ["3, 4, 5 or 8 compartments, with lids"],
     specs: [
-      { label: "Sizes", value: "[list]" },
+      { label: "Material", value: "Sugarcane bagasse" },
+      { label: "Compartments", value: "3, 4, 5 or 8, with lids" },
+      { label: "Capacity", value: "750 to 1,080 ml" },
+      { label: "School tray", value: "5 compartments, no lid" },
       { label: "Stackable", value: "[yes / no]" },
     ],
   },
@@ -181,14 +199,24 @@ export const productsPage = {
     title: "Resydue range",
     // Brief reads "made from [crop residue]". Placeholder kept out of the search snippet until confirmed.
     description:
-      "Explore the Resydue range: bowls, delivery boxes, cups and lids with no plastic lining.",
+      "The full Resydue catalogue: sugarcane bagasse bowls, clamshells, meal trays and plates, kraft paper tubs, cake boxes, plant-based straws and cutlery. Codes, sizes and pack quantities.",
   },
   title: "Packaging with a day job.",
   body: "Each pack in the Resydue range does one thing well: carries food from your kitchen to your customer, without drama. Browse by what you serve.",
   custom: {
-    title: "Your brand, pressed into the fibre",
-    body: "Add your logo with [method].",
-    terms: "Minimum for custom runs: [X] units. Lead time: [X] weeks.",
+    title: "Your brand, on every box.",
+    body: "Custom print on kraft tubs, and custom stickers or sleeves on anything in the bagasse range. Our in-house design team prepares the artwork, and you approve it before we produce.",
+    terms: "Fixed minimums for custom runs: [X] units. Lead time: [X] weeks.",
+    steps: [
+      { k: "Design", v: "Our in-house designers develop the look of your pack." },
+      { k: "Die line", v: "Our customisation team sets up the die line for your tub size." },
+      { k: "Artwork", v: "We prepare print-ready artwork. You approve it before production." },
+      { k: "Order", v: "Custom print at fixed minimums, confirmed with your quotation." },
+    ],
+    extras: [
+      { k: "Stickers", v: "Custom-printed labels for lids and boxes: your logo, a seal, or a menu marker." },
+      { k: "Sleeves", v: "Printed sleeves that wrap boxes and containers, giving your brand a full surface without a custom mould." },
+    ],
     primary: { label: "Request a custom quote", href: "/samples?intent=custom" },
     secondary: { label: "Get free samples", href: "/samples" },
   },
@@ -210,7 +238,7 @@ export const coatingPage = {
   layers: [
     { name: "Food", note: "Hot, oily, saucy. The real thing." },
     { name: "Bio-based coating", note: "Keeps sauce in. [coating material]" },
-    { name: "Paper fibre", note: "The structure. [fibre source]" },
+    { name: "Paper fibre", note: "The structure: kraft paperboard. [fibre source]" },
   ],
 };
 
@@ -262,7 +290,10 @@ export const ownersPage = {
       { q: "Will it leak?", a: "Tested for [X] hours at [X]°C and [X] minutes of transit." },
       { q: "What will it cost?", a: "About [X] per pack at [X] units. We will compare it with your current pack on a call." },
       { q: "Will customers care?", a: "Plastic-free is a reason to order again. Your logo goes on the pack." },
-      { q: "Is it hard to order?", a: "Minimum [X] units, delivery in [X] days." },
+      {
+        q: "Is it hard to order?",
+        a: "Send us the product codes and quantities you need. We reply with a quotation covering sizes, pack and carton quantities, price and lead time. Minimum [X] units, delivery in [X] days.",
+      },
     ],
   },
 };
@@ -289,7 +320,8 @@ export const storyPage = {
       { role: "Process lead", name: "[Name]" },
       { role: "Materials lead", name: "[Name]" },
     ],
-    based: "Based in [location], serving [regions].",
+    based:
+      "Based in Karnataka, India, serving restaurants, cafés, bakeries and cloud kitchens across India, and buyers abroad. Resydue is a brand of Skyharbour Impex Private Limited.",
   },
   goal: {
     title: "Where we are going",
@@ -338,14 +370,35 @@ export const faqPage = {
         { q: "Is there plastic in it?", a: "No plastic lining. The coating that keeps sauce in is bio-based." },
         { q: "Does it contain PFAS?", a: "No PFAS." },
         { q: "Where does it go after use?", a: "[End-of-life route], in [X] [weeks], under [conditions]. We only state what we can prove." },
+        {
+          q: "What is it made of?",
+          a: "Four plant-based materials: sugarcane bagasse for bowls, boxes, trays and plates; kraft paperboard with a bio-based coating for tubs, plus paper cake boxes; coconut leaves, or tapioca and rice starch, for straws; and natural fibre, or rice and wheat flour, for cutlery.",
+        },
+        { q: "What is bagasse?", a: "The fibre left behind when sugarcane is crushed for juice and sugar. It is pulped and moulded under heat and pressure into plates, bowls and boxes." },
+        { q: "Do the edible spoons contain allergens?", a: "Yes. They are made from rice and wheat flour and contain wheat (gluten)." },
       ],
     },
     {
       title: "Price and ordering",
       items: [
         { q: "What will it cost?", a: "About [X] per pack at [X] units. We will compare it with your current pack on a call." },
+        {
+          q: "How do I order?",
+          a: "Send us the product codes and quantities you need. Every item in the catalogue has a code. We reply with a quotation covering sizes, pack and carton quantities, price and lead time.",
+        },
         { q: "What is the minimum order?", a: "Minimum [X] units, delivery in [X] days." },
-        { q: "Can I put my logo on it?", a: "Yes. Minimum for custom runs: [X] units. Lead time: [X] weeks." },
+        {
+          q: "Not sure which sizes you need?",
+          a: "Tell us your dishes and portion sizes, and we will recommend the right plates, bowls and boxes for each.",
+        },
+        {
+          q: "Can I put my logo on it?",
+          a: "Yes. Kraft tubs can be custom printed, and anything in the bagasse range can carry custom stickers or sleeves. Our in-house team prepares the artwork and you approve it before we produce. Minimum for custom runs: [X] units. Lead time: [X] weeks.",
+        },
+        {
+          q: "Do you ship outside India?",
+          a: "Yes. Resydue is a brand of Skyharbour Impex Private Limited, an Indian import–export company registered with the Directorate General of Foreign Trade. Export shipments travel with a commercial invoice, packing list and certificate of origin. Food-contact requirements differ by market, so we confirm the documents your market needs before we confirm your order.",
+        },
         { q: "Can I try before I buy?", a: "Yes. Tell us what you serve and we will send [10] packs that suit your menu, free." },
       ],
     },

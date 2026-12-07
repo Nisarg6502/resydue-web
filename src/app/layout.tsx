@@ -66,6 +66,9 @@ const org = {
       logo: `${site.url}/brand/resydue-logomark.png`,
       slogan: site.tagline,
       description: home.meta.description,
+      legalName: site.company.legalName,
+      address: { "@type": "PostalAddress", addressRegion: "Karnataka", addressCountry: "IN" },
+      contactPoint: site.contact.phones.map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "sales" })),
     },
     {
       "@type": "WebSite",

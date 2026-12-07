@@ -147,6 +147,13 @@ html.lenis body {
   white-space: nowrap;
   cursor: help;
 }
+/* sentence-length placeholders wrap like text instead of pushing past their column */
+.tbd-long {
+  display: inline;
+  white-space: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 /* ── Reveal system (one shared IntersectionObserver, CSS does the motion) ── */
 [data-reveal] {
