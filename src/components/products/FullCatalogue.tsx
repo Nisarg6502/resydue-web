@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
-import { catalogue, colLabel, itemCount, materials, ordering, type Category, type Table } from "@/content/catalogue";
+import { colLabel, editionCategories, editionCount, editions, ordering, type Category, type Edition, type Table } from "@/content/catalogue";
 import { site, telHref } from "@/content/site";
+import { CatalogueTabs } from "./CatalogueTabs";
 
 const ON_REQUEST = /^on request$/i;
 
@@ -55,10 +56,10 @@ function SpecTable({ t }: { t: Table }) {
   );
 }
 
-function CategoryCard({ c }: { c: Category }) {
+function CategoryCard({ c, prefix }: { c: Category; prefix: string }) {
   const count = c.tables.reduce((n, t) => n + t.rows.length, 0);
   return (
-    <details id={c.id} className="group scroll-mt-28 rounded-[var(--radius-cell)] bg-linen ring-1 ring-inset ring-ink/10 transition-shadow duration-300 open:shadow-[0_18px_40px_-28px_rgb(1_1_1/0.45)]">
+    <details id={`${prefix}-${c.id}`} className="group scroll-mt-28 rounded-[var(--radius-cell)] bg-linen ring-1 ring-inset ring-ink/10 transition-shadow duration-300 open:shadow-[0_18px_40px_-28px_rgb(1_1_1/0.45)]">
       <summary className="flex cursor-pointer list-none items-center gap-4 p-3 pr-4 sm:gap-5 sm:p-4 sm:pr-5 [&::-webkit-details-marker]:hidden">
         <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-sand sm:size-20">
           {c.image ? (
@@ -119,6 +120,130 @@ function CategoryCard({ c }: { c: Category }) {
   );
 }
 
+function Phones() {
+  return (
+    <>
+      {site.contact.phones.map((n) => (
+        <a key={n} href={telHref(n)} className="block text-[1.15rem] font-semibold tnum text-gold transition-colors hover:text-linen">
+          {n}
+        </a>
+      ))}
+    </>
+  );
+}
+
+function Branding({ b }: { b: Edition["branding"] }) {
+  return (
+    <div className="mt-14 border-t border-ink/15 pt-10">
+      <h4 className="title">{b.title}</h4>
+      <p className="mt-3 max-w-2xl text-ink/70">{b.body}</p>
+      {b.groups.map((g) => (
+        <div key={g.label} className="mt-6">
+          <p className="eyebrow text-terra">{g.label}</p>
+          <ul className={`mt-3 grid gap-3 sm:grid-cols-2 ${g.cards.length > 2 ? "lg:grid-cols-4" : ""}`}>
+            {g.cards.map((card) => (
+              <li key={card.k} className="rounded-[var(--radius-cell)] bg-linen p-5 ring-1 ring-inset ring-ink/10">
+                <span className="block text-[1.05rem] font-semibold">{card.k}</span>
+                <span className="mt-1.5 block text-[0.92rem] text-ink/70">{card.v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {b.note ? (
+        <p className="mt-4 text-[0.95rem] text-ink/75">
+          <span className="font-semibold text-ink">{b.note.k}:</span> {b.note.v}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function Ordering({ e }: { e: Edition }) {
+  const x = ordering.export;
+  const isExport = e.ordering === "export";
+  return (
+    <div className="mt-14 border-t border-ink/15 pt-10">
+      <h4 className="title">{isExport ? x.title : "How to order"}</h4>
+      {isExport ? (
+        <>
+          <p className="mt-3 max-w-3xl text-ink/70">
+            Resydue is a brand of {site.company.legalName}, an Indian import–export company registered with the Directorate General of
+            Foreign Trade (IEC {site.company.iec}).
+          </p>
+          <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {x.steps.map((s, i) => (
+              <li key={s.k} className="flex flex-col rounded-[var(--radius-cell)] bg-linen p-6 ring-1 ring-inset ring-ink/10">
+                <span className="grid size-9 place-items-center rounded-full bg-ink text-sm font-semibold tnum text-linen">{i + 1}</span>
+                <span className="mt-5 text-[1.1rem] font-semibold tracking-[-0.015em]">{s.k}</span>
+                <span className="mt-2 text-[0.95rem] text-ink/70">{s.v}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null}
+
+      <div className="mt-3 grid gap-3 lg:grid-cols-12">
+        <div className="rounded-[var(--radius-cell)] bg-linen p-6 ring-1 ring-inset ring-ink/10 lg:col-span-7">
+          {isExport ? (
+            <>
+              <p className="eyebrow text-ink/55">{x.example.label}</p>
+              <p className="mt-3 text-[1.02rem] font-semibold leading-relaxed tnum">{x.example.text}</p>
+              <p className="mt-2 text-[0.85rem] text-ink/55">{x.example.note}</p>
+              <p className="mt-5 border-t border-dashed border-ink/15 pt-4 text-[0.95rem] text-ink/70">{x.compliance}</p>
+            </>
+          ) : (
+            <p className="text-[1.1rem] leading-relaxed">{ordering.india}</p>
+          )}
+        </div>
+        <div className="flex flex-col rounded-[var(--radius-cell)] bg-ink p-6 text-linen lg:col-span-5">
+          <p className="title">{e.menuHelp ? ordering.menu.title : "Sizes, samples & pricing"}</p>
+          {e.menuHelp ? <p className="mt-3 text-linen/75">{ordering.menu.body}</p> : null}
+          <div className="mt-auto pt-6">
+            <Phones />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EditionPanel({ e }: { e: Edition }) {
+  return (
+    <>
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow tnum text-ink/55">
+              {e.market} catalogue · {editionCount(e)} items
+            </p>
+            <h3 className="title mt-3">{e.title}</h3>
+            <p className="mt-3 max-w-sm text-ink/70">{e.line}</p>
+            {e.materials ? (
+              <dl className="mt-6 max-w-sm space-y-4 border-t border-ink/15 pt-5">
+                {e.materials.map((m) => (
+                  <div key={m.k}>
+                    <dt className="font-semibold">{m.k}</dt>
+                    <dd className="mt-1 text-[0.92rem] text-ink/70">{m.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+          </div>
+        </div>
+        <div className="space-y-3 lg:col-span-8">
+          {editionCategories(e).map((c) => (
+            <CategoryCard key={c.id} c={c} prefix={e.id} />
+          ))}
+          {e.nominalNote ? <p className="pt-3 text-[0.85rem] text-ink/60">{ordering.readNote}</p> : null}
+        </div>
+      </div>
+      <Branding b={e.branding} />
+      <Ordering e={e} />
+    </>
+  );
+}
+
 export function FullCatalogue() {
   return (
     <section id="catalogue" aria-labelledby="catalogue-title" className="scroll-mt-20 bg-sand/45 py-20 sm:py-28">
@@ -126,89 +251,21 @@ export function FullCatalogue() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal as="p" className="eyebrow text-terra">
-              Full catalogue · <span className="tnum">{itemCount}</span> items
+              Our catalogues
             </Reveal>
             <Reveal as="h2" id="catalogue-title" delay={60} className="display-lg mt-5 max-w-[14ch]">
-              Every item, with its code.
+              Pick your catalogue.
             </Reveal>
           </div>
           <Reveal as="p" delay={120} className="lede text-ink/70 lg:col-span-5">
-            Four plant-based materials. Open a category for sizes and pack quantities, then quote the code when you order.
+            Two for India, by material, and one for export with the full range. Open a category for sizes and pack quantities, then quote the
+            code when you order.
           </Reveal>
         </div>
 
-        <div className="mt-14 space-y-16 sm:mt-20 sm:space-y-20">
-          {materials.map((m) => {
-            const cats = catalogue.filter((c) => c.material === m.id);
-            const n = cats.reduce((s, c) => s + c.tables.reduce((x, t) => x + t.rows.length, 0), 0);
-            return (
-              <div key={m.id} className="grid gap-6 border-t border-ink/15 pt-8 lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-4">
-                  <div className="lg:sticky lg:top-28">
-                    <p className="eyebrow tnum text-ink/55">
-                      {n} items · {cats.length} {cats.length === 1 ? "category" : "categories"}
-                    </p>
-                    <h3 className="title mt-3">{m.name}</h3>
-                    <p className="mt-3 max-w-sm text-ink/70">{m.body}</p>
-                  </div>
-                </div>
-                <div className="space-y-3 lg:col-span-8">
-                  {cats.map((c) => (
-                    <CategoryCard key={c.id} c={c} />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <p className="mt-12 max-w-2xl text-[0.88rem] text-ink/60">{ordering.readNote}</p>
-      </div>
-    </section>
-  );
-}
-
-export function OrderingSection() {
-  const o = ordering;
-  return (
-    <section aria-labelledby="ordering-title" className="py-20 sm:py-28">
-      <div className="container-x">
-        <Reveal as="p" className="eyebrow text-terra">
-          Ordering
-        </Reveal>
-        <Reveal as="h2" id="ordering-title" delay={60} className="display-lg mt-5 max-w-[14ch]">
-          {o.title}
-        </Reveal>
-
-        <ol className="mt-12 grid gap-3 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
-          {o.steps.map((s, i) => (
-            <li key={s.k} className="flex flex-col rounded-[var(--radius-cell)] bg-sand/50 p-6">
-              <span className="grid size-9 place-items-center rounded-full bg-ink text-sm font-semibold tnum text-linen">{i + 1}</span>
-              <span className="mt-5 text-[1.15rem] font-semibold tracking-[-0.015em]">{s.k}</span>
-              <span className="mt-2 text-ink/70">{s.v}</span>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-6 grid gap-3 lg:grid-cols-12">
-          <div className="rounded-[var(--radius-cell)] p-6 ring-1 ring-inset ring-ink/12 lg:col-span-7">
-            <p className="eyebrow text-ink/55">{o.example.label}</p>
-            <p className="mt-3 text-[1.02rem] font-semibold leading-relaxed tnum">{o.example.text}</p>
-            <p className="mt-2 text-[0.85rem] text-ink/55">{o.example.note}</p>
-            <p className="mt-5 border-t border-dashed border-ink/15 pt-4 text-[0.95rem] text-ink/70">{o.compliance}</p>
-          </div>
-          <div className="flex flex-col rounded-[var(--radius-cell)] bg-ink p-6 text-linen lg:col-span-5">
-            <p className="title">{o.menu.title}</p>
-            <p className="mt-3 text-linen/75">{o.menu.body}</p>
-            <div className="mt-auto pt-6">
-              {site.contact.phones.map((n) => (
-                <a key={n} href={telHref(n)} className="block text-[1.15rem] font-semibold tnum text-gold transition-colors hover:text-linen">
-                  {n}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+        <CatalogueTabs
+          tabs={editions.map((e) => ({ id: e.id, market: e.market, name: e.name, count: editionCount(e), panel: <EditionPanel e={e} /> }))}
+        />
       </div>
     </section>
   );
