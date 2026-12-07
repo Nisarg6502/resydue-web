@@ -10,7 +10,7 @@ export function Rich({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith("[") && p.endsWith("]") ? (
-          <span key={i} className="tbd" title="To be confirmed: we only publish tested figures">
+          <span key={i} className={p.length > 22 ? "tbd tbd-long" : "tbd"} title="To be confirmed: we only publish tested figures">
             {p.slice(1, -1)}
             <span className="sr-only"> (to be confirmed)</span>
           </span>

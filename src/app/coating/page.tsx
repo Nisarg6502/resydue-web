@@ -61,7 +61,7 @@ export default function CoatingPage() {
             <span aria-hidden className="absolute left-[1.15rem] top-0 h-full w-px bg-ink/15 md:left-0 md:top-[1.15rem] md:h-px md:w-full" />
             {trace.map((t, i) => (
               <li key={t.step} data-reveal="up" suppressHydrationWarning style={{ "--d": i * 90 } as CSSProperties} className="relative flex gap-5 md:block">
-                <span className={`relative z-10 grid size-[2.3rem] shrink-0 place-items-center rounded-full text-sm font-semibold tnum ${i === 4 ? "bg-olive text-linen" : i === 3 ? "bg-terra text-linen" : "bg-ink text-linen"}`}>
+                <span className="relative z-10 grid size-[2.3rem] shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-linen tnum">
                   {i + 1}
                 </span>
                 <span className="block md:mt-6 md:pr-4">
