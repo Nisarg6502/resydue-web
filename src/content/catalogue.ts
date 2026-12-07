@@ -25,7 +25,6 @@ export type Table = { title?: string; note?: string; cols: ColKey[]; rows: Row[]
 export type Category = {
   id: string;
   title: string;
-  material: MaterialId;
   line: string;
   image?: string;
   imageAlt?: string;
@@ -36,31 +35,6 @@ export type Category = {
   footnote?: string;
 };
 
-export type MaterialId = "kraft" | "bagasse" | "straw" | "cutlery";
-
-export const materials: { id: MaterialId; name: string; body: string }[] = [
-  {
-    id: "bagasse",
-    name: "Sugarcane bagasse",
-    body: "The fibre left behind when sugarcane is crushed for juice and sugar. It is pulped and moulded under heat and pressure into plates, bowls and boxes.",
-  },
-  {
-    id: "kraft",
-    name: "Kraft & paper",
-    body: "Kraft paperboard tubs with a bio-based coating, and paper cake boxes.",
-  },
-  {
-    id: "straw",
-    name: "Coconut leaf & rice",
-    body: "Straws made from coconut leaves, or from tapioca powder and rice starch.",
-  },
-  {
-    id: "cutlery",
-    name: "Natural fibre & edible",
-    body: "Natural fibre cutlery, and edible spoons made from rice and wheat flour.",
-  },
-];
-
 const P = (pack: string, carton?: string) => (carton ? `${pack} · ${carton}` : pack);
 const OR = "On request";
 
@@ -68,7 +42,6 @@ export const catalogue: Category[] = [
   {
     id: "kraft-tubs",
     title: "Kraft paper tubs",
-    material: "kraft",
     line: "Round and rectangular tubs with matching kraft lids, made for takeaway and delivery.",
     image: "/images/kraft-bowls-stacked-meal.jpg",
     imageAlt: "Round and rectangular kraft paper tubs with lids, one open with rice",
@@ -91,7 +64,6 @@ export const catalogue: Category[] = [
   {
     id: "cake-boxes",
     title: "Cake boxes",
-    material: "kraft",
     line: "Kraft paper cake boxes with a window, and plain paper cake boxes, for cakes, pastries and bakes.",
     image: "/images/cake-box-window.jpg",
     imageAlt: "Kraft cake box with a window, holding small jam tarts",
@@ -109,7 +81,6 @@ export const catalogue: Category[] = [
   {
     id: "bowls-with-lids",
     title: "Round bowls & dip bowls",
-    material: "bagasse",
     line: "Round bowls from 250 ml to 1,000 ml for gravies, rice, noodles and salads, plus dip bowls for sauces and chutneys. Every bowl comes with a lid.",
     image: "/images/bowls-stacked-salad.jpg",
     imageAlt: "Bagasse bowls with lids, stacked beside an open bowl of salad",
@@ -131,7 +102,6 @@ export const catalogue: Category[] = [
   {
     id: "containers",
     title: "Rectangular & oval containers",
-    material: "bagasse",
     line: "Deep containers for meals, rice and sides, each with a matching lid.",
     image: "/images/boxes-flatlay-meals.jpg",
     imageAlt: "Bagasse containers with meals, seen from above",
@@ -150,7 +120,6 @@ export const catalogue: Category[] = [
   {
     id: "clamshells",
     title: "Clamshell boxes",
-    material: "bagasse",
     line: "Hinged boxes for burgers, sandwiches, biryani and combo meals, in single and compartment formats.",
     image: "/images/clamshell-open-meal.jpg",
     imageAlt: "Open three-compartment clamshell holding sandwiches, fries and falafel",
@@ -172,7 +141,6 @@ export const catalogue: Category[] = [
   {
     id: "meal-trays",
     title: "Compartment meal trays",
-    material: "bagasse",
     line: "Three, four, five and eight-compartment trays with lids for thalis, combos and corporate meals, plus a five-compartment school tray.",
     image: "/images/tray-held-curry-rice.jpg",
     imageAlt: "A compartment tray of curry, rice and salad",
@@ -192,7 +160,6 @@ export const catalogue: Category[] = [
   {
     id: "plates",
     title: "Plates & serving trays",
-    material: "bagasse",
     line: "Round, square and compartment plates from 6″ to 12″, plus open serving trays.",
     tables: [
       {
@@ -229,7 +196,6 @@ export const catalogue: Category[] = [
   {
     id: "bowls-lids",
     title: "Open bowls & cup lids",
-    material: "bagasse",
     line: "Open bowls from 110 ml to 480 ml, sipper and flat lids for 200 to 350 ml cups, and a four-cup holder.",
     tables: [
       {
@@ -263,7 +229,6 @@ export const catalogue: Category[] = [
   {
     id: "straws",
     title: "Coconut leaf & rice straws",
-    material: "straw",
     line: "Two plant-based straws, each in four sizes: cocktail, juice, shake and bubble tea.",
     image: "/images/straws-coconut-leaf.jpg",
     imageAlt: "Coconut leaf straws in a wooden bowl",
@@ -295,7 +260,6 @@ export const catalogue: Category[] = [
   {
     id: "cutlery",
     title: "Natural fibre & edible cutlery",
-    material: "cutlery",
     line: "Natural fibre knives, forks and spoons, and edible spoons made from rice and wheat flour.",
     image: "/images/spoons-edible.jpg",
     imageAlt: "A pile of edible spoons on a dark plate",
@@ -323,26 +287,137 @@ export const catalogue: Category[] = [
   },
 ];
 
-export const itemCount = catalogue.reduce((n, c) => n + c.tables.reduce((m, t) => m + t.rows.length, 0), 0);
+const countRows = (c: Category) => c.tables.reduce((n, t) => n + t.rows.length, 0);
+
+/*
+ * The three printed catalogues. Each lists only what its own PDF contains:
+ * categories (in the PDF's order), material notes, branding and ordering.
+ */
+
+export type Card = { k: string; v: string };
+
+export type Edition = {
+  id: "india-bagasse" | "india-kraft" | "export";
+  market: string;
+  name: string;
+  title: string;
+  line: string;
+  categories: string[];
+  materials?: Card[];
+  branding: { title: string; body: string; groups: { label: string; cards: Card[] }[]; note?: Card };
+  ordering: "india" | "export";
+  menuHelp: boolean;
+  nominalNote: boolean;
+};
+
+const bagasseCategories = ["bowls-with-lids", "containers", "clamshells", "meal-trays", "plates", "bowls-lids"];
+
+const tubPrintSteps: Card[] = [
+  { k: "Design", v: "Our in-house designers develop the look of your tub." },
+  { k: "Die line", v: "Our customisation team sets up the die line for your tub size." },
+  { k: "Artwork", v: "We prepare print-ready artwork. You approve it before production." },
+  { k: "Order", v: "Custom print at fixed minimums, confirmed with your quotation." },
+];
+
+const stickersAndSleeves: Card[] = [
+  { k: "Stickers", v: "Custom-printed labels for lids and boxes: your logo, a seal, or a menu marker." },
+  { k: "Sleeves", v: "Printed sleeves that wrap boxes and containers, giving your brand a full surface without a custom mould." },
+];
+
+export const editions: Edition[] = [
+  {
+    id: "india-bagasse",
+    market: "India",
+    name: "Bagasse",
+    title: "Bagasse tableware & takeaway.",
+    line: "Bowls, containers, clamshells, meal trays, plates and lids for restaurants, cafés, bakeries and cloud kitchens.",
+    categories: bagasseCategories,
+    materials: [
+      {
+        k: "What is bagasse?",
+        v: "The fibre left behind when sugarcane is crushed for juice and sugar. It is pulped and moulded under heat and pressure into plates, bowls and boxes: sturdy, plant-based tableware made from a crop by-product.",
+      },
+    ],
+    branding: {
+      title: "Make it yours.",
+      body: "Brand any item in the bagasse range with custom stickers and sleeves. Our in-house design team prepares the artwork, and you approve it before we produce.",
+      groups: [{ label: "Stickers and sleeves", cards: stickersAndSleeves }],
+      note: { k: "How it works", v: "Share your logo and quantities. We design, you approve, and we produce at fixed minimums confirmed with your quotation." },
+    },
+    ordering: "india",
+    menuHelp: true,
+    nominalNote: true,
+  },
+  {
+    id: "india-kraft",
+    market: "India",
+    name: "Kraft",
+    title: "Tubs, cake boxes, straws & cutlery.",
+    line: "Kraft paper tubs and cake boxes, plant-based straws and cutlery for restaurants, cafés, bakeries and cloud kitchens.",
+    categories: ["kraft-tubs", "cake-boxes", "straws", "cutlery"],
+    branding: {
+      title: "Your brand, on every tub.",
+      body: "Custom-printed kraft tubs, handled end to end by our in-house team, from the first design to the finished order.",
+      groups: [{ label: "Kraft tubs · custom print", cards: tubPrintSteps }],
+      note: { k: "What to send us", v: "Your logo, brand colours, tub shape and quantity." },
+    },
+    ordering: "india",
+    menuHelp: false,
+    nominalNote: false,
+  },
+  {
+    id: "export",
+    market: "Export",
+    name: "Full range",
+    title: "Plant-based packaging for food service.",
+    line: "Kraft paper tubs, sugarcane bagasse tableware, cake boxes, straws and cutlery for restaurants, cafés, bakeries and caterers.",
+    categories: ["kraft-tubs", "cake-boxes", ...bagasseCategories, "straws", "cutlery"],
+    materials: [
+      { k: "Kraft & paper", v: "Kraft paperboard tubs with a bio-based coating, and paper cake boxes." },
+      { k: "Sugarcane bagasse", v: "The fibre left after sugarcane is crushed, moulded into plates, bowls and boxes." },
+      { k: "Coconut leaf & rice", v: "Straws made from coconut leaves, or from tapioca powder and rice starch." },
+      { k: "Natural fibre & edible", v: "Natural fibre cutlery, and edible spoons made from rice and wheat flour." },
+    ],
+    branding: {
+      title: "Your brand, on every box.",
+      body: "Our in-house design team handles your branding from first design to finished order. You approve the artwork before we produce.",
+      groups: [
+        { label: "Kraft tubs · custom print", cards: tubPrintSteps },
+        { label: "Bagasse range · stickers and sleeves", cards: stickersAndSleeves },
+      ],
+    },
+    ordering: "export",
+    menuHelp: true,
+    nominalNote: true,
+  },
+];
+
+export const editionCategories = (e: Edition) => e.categories.map((id) => catalogue.find((c) => c.id === id)!);
+
+export const editionCount = (e: Edition) => editionCategories(e).reduce((n, c) => n + countRows(c), 0);
 
 export const ordering = {
-  title: "How ordering works",
-  steps: [
-    { k: "Send your enquiry", v: "Product codes and quantities, where it is going (city, or country and port), branding needs and your target date." },
-    { k: "Get your quotation", v: "Sizes, pack and carton quantities, price, lead time, and the compliance documents available for your market." },
-    { k: "Approve samples and artwork", v: "Check samples and approve any branded artwork before production begins." },
-    { k: "We ship", v: "Export shipments travel with a commercial invoice, packing list and certificate of origin." },
-  ],
-  example: {
-    label: "Example enquiry",
-    text: "BG-RB500 × 20 cartons · BG-CS66 × 10 cartons · BG-MT4 × 10 cartons. Destination: Jebel Ali, UAE. Branding: logo stickers on lids. Needed by: March.",
-    note: "Illustrative only.",
+  india:
+    "To order, share the product codes and quantities you need. We reply with a quotation covering sizes, pack and carton quantities, price and lead time.",
+  export: {
+    title: "Built for export.",
+    steps: [
+      { k: "Send us your enquiry", v: "Product codes and quantities, destination country and port, branding needs, and your target delivery date." },
+      { k: "Get your quotation", v: "Sizes, pack and carton quantities, price, lead time and the compliance documents available for your market." },
+      { k: "Approve samples and artwork", v: "Check samples and approve any branded artwork before production begins." },
+      { k: "We ship", v: "Export shipments travel with a commercial invoice, packing list and certificate of origin." },
+    ],
+    example: {
+      label: "Example enquiry",
+      text: "BG-RB500 × 20 cartons · BG-CS66 × 10 cartons · BG-MT4 × 10 cartons. Destination: Jebel Ali, UAE. Branding: logo stickers on lids. Needed by: March.",
+      note: "Illustrative only.",
+    },
+    compliance:
+      "Food-contact and material requirements differ by market. We confirm the documents your market needs before we confirm your order.",
   },
   menu: {
     title: "Planning a menu?",
     body: "Tell us your dishes and portion sizes, and we will recommend the right plates, bowls and boxes for each.",
   },
-  compliance:
-    "Food-contact and material requirements differ by market. We confirm the documents your market needs before we confirm your order.",
   readNote: "Sizes and capacities are nominal and can vary slightly between production batches. “On request” is confirmed with every quotation.",
 };

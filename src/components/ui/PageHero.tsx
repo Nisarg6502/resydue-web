@@ -19,7 +19,7 @@ export function PageHero({
   return (
     <section className="pt-[calc(var(--header-h)+3rem)] sm:pt-[calc(var(--header-h)+5rem)]">
       <div className="container-x grid gap-10 pb-16 sm:pb-24 lg:grid-cols-12 lg:gap-8">
-        <div className={aside ? "lg:col-span-7" : "lg:col-span-10"}>
+        <div className={aside ? "min-w-0 lg:col-span-7" : "min-w-0 lg:col-span-10"}>
           <p className="hero-fade eyebrow flex items-center gap-3 text-terra" style={{ "--d": 60 } as CSSProperties}>
             <span className="inline-block h-px w-8 bg-terra" aria-hidden />
             {eyebrow}
@@ -49,7 +49,7 @@ export function PageHero({
           ) : null}
         </div>
         {aside ? (
-          <div className="hero-fade lg:col-span-5" style={{ "--d": 300 } as CSSProperties}>
+          <div className="hero-fade min-w-0 lg:col-span-5" style={{ "--d": 300 } as CSSProperties}>
             {aside}
           </div>
         ) : null}

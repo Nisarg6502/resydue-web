@@ -207,16 +207,6 @@ export const productsPage = {
     title: "Your brand, on every box.",
     body: "Custom print on kraft tubs, and custom stickers or sleeves on anything in the bagasse range. Our in-house design team prepares the artwork, and you approve it before we produce.",
     terms: "Fixed minimums for custom runs: [X] units. Lead time: [X] weeks.",
-    steps: [
-      { k: "Design", v: "Our in-house designers develop the look of your pack." },
-      { k: "Die line", v: "Our customisation team sets up the die line for your tub size." },
-      { k: "Artwork", v: "We prepare print-ready artwork. You approve it before production." },
-      { k: "Order", v: "Custom print at fixed minimums, confirmed with your quotation." },
-    ],
-    extras: [
-      { k: "Stickers", v: "Custom-printed labels for lids and boxes: your logo, a seal, or a menu marker." },
-      { k: "Sleeves", v: "Printed sleeves that wrap boxes and containers, giving your brand a full surface without a custom mould." },
-    ],
     primary: { label: "Request a custom quote", href: "/samples?intent=custom" },
     secondary: { label: "Get free samples", href: "/samples" },
   },
