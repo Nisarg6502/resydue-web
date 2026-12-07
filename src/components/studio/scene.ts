@@ -317,8 +317,8 @@ function drawPrint(p: Print, logo: HTMLCanvasElement, ink: Ink, scale: number) {
 }
 
 /* ── Products ─────────────────────────────────────────────────── */
-/* Shapes follow the product photography in /public/images (clamshell-*.jpg, bowls-stacked-salad.jpg,
-   cups-trio.jpg, tray-stack-dark.jpg). Proportions are matched by eye, not from spec drawings:
+/* Shapes follow the product photography in /public/images (clamshell-*-lit.jpg, bowls-stacked-salad-lit.jpg,
+   cups-trio-lit.jpg, tray-stack-dark.jpg). Proportions are matched by eye, not from spec drawings:
    swap in measured values (or GLB models) once the dimension sheet is final. */
 
 /** Default camera azimuth. Wrap-around prints turn to face it. */
@@ -470,7 +470,7 @@ function buildBox(kit: Kit, color: Color): Built {
   };
 }
 
-/** Round bowl with a rolled rim and a flat snap-on lid (bowls-stacked-salad.jpg). */
+/** Round bowl with a rolled rim and a flat snap-on lid (bowls-stacked-salad-lit.jpg). */
 function buildBowl(kit: Kit, color: Color): Built {
   const root = new Group();
   const mat = paperMaterial(kit.fibre, color, [7, 2]);
@@ -546,7 +546,7 @@ function buildBowl(kit: Kit, color: Color): Built {
   };
 }
 
-/** Double-wall hot cup with a stepped base and rolled rim (cups-trio.jpg), plus a sip lid. */
+/** Double-wall hot cup with a stepped base and rolled rim (cups-trio-lit.jpg), plus a sip lid. */
 function buildCup(kit: Kit, color: Color): Built {
   const root = new Group();
   const mat = paperMaterial(kit.fibre, color, [6, 3], true);

@@ -118,14 +118,14 @@ export function RangeSection() {
 }
 
 const strip = [
-  { src: "/images/clamshell-sandwich-fries.jpg", alt: "Resydue box with sandwiches and fries" },
-  { src: "/images/kraft-bowls-stacked-meal.jpg", alt: "Stacked kraft Resydue bowls with a meal inside" },
-  { src: "/images/tray-noodles-dark.jpg", alt: "Noodles lifted from a Resydue compartment tray" },
-  { src: "/images/boxes-stacked-salad-cutlery.jpg", alt: "A stack of Resydue boxes with salad" },
-  { src: "/images/cups-trio.jpg", alt: "Three Resydue cups" },
-  { src: "/images/clamshell-closed.jpg", alt: "A closed Resydue box" },
-  { src: "/images/boxes-flatlay-meals.jpg", alt: "Overhead view of Resydue boxes and bowls holding meals" },
-  { src: "/images/tray-curry-rice.jpg", alt: "Curry and rice in a Resydue tray" },
+  { src: "/images/clamshell-sandwich-fries-lit.jpg", alt: "Resydue box with sandwiches and fries" },
+  { src: "/images/kraft-bowls-stacked-meal-lit.jpg", alt: "Stacked kraft Resydue bowls with a meal inside" },
+  { src: "/images/tray-noodles-dark-lit.jpg", alt: "Noodles lifted from a Resydue compartment tray" },
+  { src: "/images/boxes-stacked-salad-cutlery-lit.jpg", alt: "A stack of Resydue boxes with salad" },
+  { src: "/images/cups-trio-lit.jpg", alt: "Three Resydue cups" },
+  { src: "/images/clamshell-closed-lit.jpg", alt: "A closed Resydue box" },
+  { src: "/images/boxes-flatlay-meals-lit.jpg", alt: "Overhead view of Resydue boxes and bowls holding meals" },
+  { src: "/images/tray-curry-rice-lit.jpg", alt: "Curry and rice in a Resydue tray" },
 ];
 
 export function PhotoStrip() {

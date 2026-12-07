@@ -43,7 +43,7 @@ export const catalogue: Category[] = [
     id: "kraft-tubs",
     title: "Kraft paper tubs",
     line: "Round and rectangular tubs with matching kraft lids, made for takeaway and delivery.",
-    image: "/images/kraft-bowls-stacked-meal.jpg",
+    image: "/images/kraft-bowls-stacked-meal-lit.jpg",
     imageAlt: "Round and rectangular kraft paper tubs with lids, one open with rice",
     badges: ["Food grade", "BPA-free", "Bio-based coating"],
     facts: [
@@ -82,7 +82,7 @@ export const catalogue: Category[] = [
     id: "bowls-with-lids",
     title: "Round bowls & dip bowls",
     line: "Round bowls from 250 ml to 1,000 ml for gravies, rice, noodles and salads, plus dip bowls for sauces and chutneys. Every bowl comes with a lid.",
-    image: "/images/bowls-stacked-salad.jpg",
+    image: "/images/bowls-stacked-salad-lit.jpg",
     imageAlt: "Bagasse bowls with lids, stacked beside an open bowl of salad",
     tables: [
       {
@@ -103,7 +103,7 @@ export const catalogue: Category[] = [
     id: "containers",
     title: "Rectangular & oval containers",
     line: "Deep containers for meals, rice and sides, each with a matching lid.",
-    image: "/images/boxes-flatlay-meals.jpg",
+    image: "/images/boxes-flatlay-meals-lit.jpg",
     imageAlt: "Bagasse containers with meals, seen from above",
     tables: [
       {
@@ -121,7 +121,7 @@ export const catalogue: Category[] = [
     id: "clamshells",
     title: "Clamshell boxes",
     line: "Hinged boxes for burgers, sandwiches, biryani and combo meals, in single and compartment formats.",
-    image: "/images/clamshell-open-meal.jpg",
+    image: "/images/clamshell-open-meal-lit.jpg",
     imageAlt: "Open three-compartment clamshell holding sandwiches, fries and falafel",
     tables: [
       {
@@ -142,7 +142,7 @@ export const catalogue: Category[] = [
     id: "meal-trays",
     title: "Compartment meal trays",
     line: "Three, four, five and eight-compartment trays with lids for thalis, combos and corporate meals, plus a five-compartment school tray.",
-    image: "/images/tray-held-curry-rice.jpg",
+    image: "/images/tray-held-curry-rice-lit.jpg",
     imageAlt: "A compartment tray of curry, rice and salad",
     tables: [
       {

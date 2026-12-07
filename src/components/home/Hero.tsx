@@ -65,7 +65,7 @@ export function Hero() {
             <figure className="hero-cell relative row-span-2 overflow-hidden rounded-[var(--radius-cell)] bg-gold" style={{ "--d": 120 } as CSSProperties}>
               <div data-depth="14" className="absolute -inset-4 will-change-transform">
                 <Image
-                  src="/images/box-held-paneer-salad.jpg"
+                  src="/images/box-held-paneer-salad-lit.jpg"
                   alt="A hand carrying a Resydue box of paneer tikka salad"
                   fill
                   preload
@@ -82,7 +82,7 @@ export function Hero() {
             <figure className="hero-cell relative overflow-hidden rounded-[var(--radius-cell)] bg-gold" style={{ "--d": 200 } as CSSProperties}>
               <div data-depth="-10" className="absolute -inset-4 will-change-transform">
                 <Image
-                  src="/images/kraft-bowls-tower.jpg"
+                  src="/images/kraft-bowls-tower-lit.jpg"
                   alt="Lidded Resydue bowls balanced in a tower"
                   fill
                   sizes="(min-width: 1024px) 16vw, 36vw"
@@ -93,7 +93,7 @@ export function Hero() {
             <figure className="hero-cell relative overflow-hidden rounded-[var(--radius-cell)] bg-terra" style={{ "--d": 280 } as CSSProperties}>
               <div data-depth="8" className="absolute -inset-4 will-change-transform">
                 <Image
-                  src="/images/cups-balancing.jpg"
+                  src="/images/cups-balancing-lit.jpg"
                   alt="Three Resydue cups stacked at an angle"
                   fill
                   sizes="(min-width: 1024px) 16vw, 36vw"
