@@ -8,6 +8,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Rich } from "@/components/ui/Rich";
 import { LogoStudio } from "@/components/studio/LogoStudio";
 import { products, productsPage } from "@/content/site";
+import { itemCount } from "@/content/catalogue";
+import { FullCatalogue, OrderingSection } from "@/components/products/FullCatalogue";
 
 export const metadata: Metadata = pageMeta("/products", productsPage.meta);
 
@@ -59,6 +61,18 @@ export default function ProductsPage() {
                 </li>
               ))}
             </ul>
+            <a
+              href="#catalogue"
+              className="group mt-4 flex items-center justify-between gap-4 rounded-2xl bg-ink px-5 py-4 text-linen transition-colors duration-300 hover:bg-olive"
+            >
+              <span>
+                <span className="block text-[1.02rem] font-semibold">Full catalogue</span>
+                <span className="block text-[0.88rem] text-linen/70">
+                  <span className="tnum">{itemCount}</span> items with codes, sizes and pack quantities
+                </span>
+              </span>
+              <span aria-hidden className="text-gold">↓</span>
+            </a>
             <a href="#studio" className="group mt-5 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-terra">
               <span className="underline decoration-terra/30 underline-offset-4 transition-[text-decoration-color] group-hover:decoration-terra">
                 Preview your logo on the range in 3D
@@ -117,6 +131,9 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      <FullCatalogue />
+      <OrderingSection />
+
       {/* Custom branding + 3D logo studio */}
       <section aria-labelledby="custom-title" className="bg-olive py-20 text-linen sm:py-28">
         <div className="container-x">
@@ -139,6 +156,22 @@ export default function ProductsPage() {
                 </ButtonLink>
               </Reveal>
             </div>
+          </div>
+          <div className="mt-12 grid gap-3 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+            {c.steps.map((s, i) => (
+              <Reveal key={s.k} delay={i * 60} className="rounded-[var(--radius-cell)] bg-linen/[0.07] p-5 ring-1 ring-inset ring-linen/12">
+                <span className="eyebrow tnum text-gold">0{i + 1} · Kraft tubs</span>
+                <span className="mt-3 block text-[1.1rem] font-semibold">{s.k}</span>
+                <span className="mt-1.5 block text-[0.92rem] text-linen/70">{s.v}</span>
+              </Reveal>
+            ))}
+            {c.extras.map((s, i) => (
+              <Reveal key={s.k} delay={240 + i * 60} className="rounded-[var(--radius-cell)] bg-gold/15 p-5 ring-1 ring-inset ring-gold/30 lg:col-span-2">
+                <span className="eyebrow text-gold">Bagasse range</span>
+                <span className="mt-3 block text-[1.1rem] font-semibold">{s.k}</span>
+                <span className="mt-1.5 block text-[0.92rem] text-linen/70">{s.v}</span>
+              </Reveal>
+            ))}
           </div>
           <Reveal delay={120} className="mt-12 sm:mt-16">
             <LogoStudio quoteHref={c.primary.href} terms={c.terms} />

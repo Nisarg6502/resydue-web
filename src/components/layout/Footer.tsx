@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Rich } from "@/components/ui/Rich";
-import { footerNav, site } from "@/content/site";
+import { footerNav, site, telHref } from "@/content/site";
 import { PatternField } from "./PatternField";
 
 export function Footer() {
@@ -50,7 +50,11 @@ export function Footer() {
               </li>
               <li>
                 <span className="block text-sm text-linen/65">Phone</span>
-                <Rich text={site.contact.phone} />
+                {site.contact.phones.map((n) => (
+                  <a key={n} href={telHref(n)} className="block tnum transition-colors duration-200 hover:text-gold">
+                    {n}
+                  </a>
+                ))}
               </li>
             </ul>
           </div>
@@ -65,6 +69,11 @@ export function Footer() {
         </Link>
         <div className="flex flex-col gap-2 text-sm text-linen/65 sm:items-end">
           <p>Plastic-free food packaging. No plastic lining.</p>
+          <p className="sm:text-right">
+            Resydue is a brand of {site.company.legalName} · {site.contact.location}
+            <br />
+            GSTIN {site.company.gstin} · IEC {site.company.iec}
+          </p>
           <p>© 2026 Resydue. All rights reserved.</p>
         </div>
       </div>

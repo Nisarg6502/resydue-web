@@ -4,7 +4,7 @@ import { SamplesForm } from "@/components/forms/SamplesForm";
 import { JsonLd, breadcrumbs, pageMeta } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { Rich } from "@/components/ui/Rich";
-import { samplesPage, site } from "@/content/site";
+import { samplesPage, site, telHref } from "@/content/site";
 
 export const metadata: Metadata = pageMeta("/samples", samplesPage.meta);
 
@@ -41,15 +41,24 @@ export default function SamplesPage() {
                 {[
                   ["WhatsApp", site.contact.whatsapp],
                   ["Email", site.contact.email],
-                  ["Phone", site.contact.phone],
                 ].map(([k, v]) => (
-                  <div key={k} className="flex items-baseline justify-between gap-4 border-b border-dashed border-ink/15 pb-3 last:border-0">
+                  <div key={k} className="flex items-baseline justify-between gap-4 border-b border-dashed border-ink/15 pb-3">
                     <dt className="text-ink/60">{k}</dt>
                     <dd className="font-semibold">
                       <Rich text={v} />
                     </dd>
                   </div>
                 ))}
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-ink/60">Phone</dt>
+                  <dd className="text-right font-semibold">
+                    {site.contact.phones.map((n) => (
+                      <a key={n} href={telHref(n)} className="block tnum underline decoration-ink/20 underline-offset-4 hover:decoration-terra">
+                        {n}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
               </dl>
             </div>
           </aside>
