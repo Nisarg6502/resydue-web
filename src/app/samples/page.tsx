@@ -4,7 +4,7 @@ import { SamplesForm } from "@/components/forms/SamplesForm";
 import { JsonLd, breadcrumbs, pageMeta } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { Rich } from "@/components/ui/Rich";
-import { samplesPage, site, telHref } from "@/content/site";
+import { mailHref, samplesPage, site, telHref, waHref } from "@/content/site";
 
 export const metadata: Metadata = pageMeta("/samples", samplesPage.meta);
 
@@ -39,13 +39,22 @@ export default function SamplesPage() {
               <h2 className="title">{s.talk.title}</h2>
               <dl className="mt-5 space-y-3">
                 {[
-                  ["WhatsApp", site.contact.whatsapp],
-                  ["Email", site.contact.email],
-                ].map(([k, v]) => (
+                  ["WhatsApp", site.contact.whatsapp, waHref(site.contact.whatsapp)],
+                  ["Email", site.contact.email, mailHref(site.contact.email)],
+                ].map(([k, label, href]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 border-b border-dashed border-ink/15 pb-3">
                     <dt className="text-ink/60">{k}</dt>
-                    <dd className="font-semibold">
-                      <Rich text={v} />
+                    <dd className="min-w-0 break-words text-right font-semibold">
+                      <a href={href} className="underline decoration-ink/20 underline-offset-4 hover:decoration-terra">
+                        {label.includes("@") ? (
+                          <>
+                            {label.split("@")[0]}
+                            <wbr />@{label.split("@")[1]}
+                          </>
+                        ) : (
+                          label
+                        )}
+                      </a>
                     </dd>
                   </div>
                 ))}

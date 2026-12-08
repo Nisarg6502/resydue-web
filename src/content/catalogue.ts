@@ -45,7 +45,8 @@ export const catalogue: Category[] = [
     line: "Round and rectangular tubs with matching kraft lids, made for takeaway and delivery.",
     image: "/images/kraft-bowls-stacked-meal-lit.jpg",
     imageAlt: "Round and rectangular kraft paper tubs with lids, one open with rice",
-    badges: ["Food grade", "BPA-free", "Bio-based coating"],
+    // "Food grade" and "BPA-free" are off until the team holds a report for them.
+    badges: ["Bio-based coating"],
     facts: [
       { k: "Material", v: "Kraft paperboard, bio-based coating" },
       { k: "Lid", v: "Matching kraft lid" },

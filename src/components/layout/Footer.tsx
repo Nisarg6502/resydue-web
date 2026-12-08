@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import { Rich } from "@/components/ui/Rich";
-import { footerNav, site, telHref } from "@/content/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { footerNav, home, mailHref, site, telHref, waHref } from "@/content/site";
 import { PatternField } from "./PatternField";
 
 export function Footer() {
@@ -13,10 +12,12 @@ export function Footer() {
       </h2>
       <div className="container-x grid gap-16 pb-16 pt-24 lg:grid-cols-12 lg:gap-8 lg:pt-32">
         <div className="lg:col-span-5">
-          <p className="eyebrow text-gold">Newsletter</p>
-          <p className="display-md mt-5 max-w-[14ch]">One email a month.</p>
-          <p className="lede mt-5 max-w-md text-linen/70">A packaging tip, a kitchen story and a new test result. Nothing else.</p>
-          <NewsletterForm className="mt-8 max-w-md" />
+          <p className="eyebrow text-gold">Free samples</p>
+          <p className="display-md mt-5 max-w-[14ch]">{home.breakIt.title}</p>
+          <p className="lede mt-5 max-w-md text-linen/70">{home.breakIt.body}</p>
+          <ButtonLink href="/samples" tone="terra" className="mt-8">
+            {home.breakIt.cta.label}
+          </ButtonLink>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
@@ -42,11 +43,16 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-[1.02rem] text-linen/85">
               <li>
                 <span className="block text-sm text-linen/65">WhatsApp</span>
-                <Rich text={site.contact.whatsapp} />
+                <a href={waHref(site.contact.whatsapp)} className="block tnum transition-colors duration-200 hover:text-gold">
+                  {site.contact.whatsapp}
+                </a>
               </li>
               <li>
                 <span className="block text-sm text-linen/65">Email</span>
-                <Rich text={site.contact.email} />
+                <a href={mailHref(site.contact.email)} className="block break-words transition-colors duration-200 hover:text-gold">
+                  {site.contact.email.split("@")[0]}
+                  <wbr />@{site.contact.email.split("@")[1]}
+                </a>
               </li>
               <li>
                 <span className="block text-sm text-linen/65">Phone</span>

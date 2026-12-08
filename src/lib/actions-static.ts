@@ -7,16 +7,16 @@
  * Without it, the form validates but says plainly that online delivery is not connected.
  */
 
-import { isBot, parseEmail, parseSamples, samplesThanks, type FormState } from "@/lib/lead";
+import { isBot, parseSamples, samplesMailto, samplesThanks, type FormState } from "@/lib/lead";
 
 export type { FormState };
 
 const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
 
 const notConnected =
-  "Online requests are not switched on for this preview yet. Please reach us on WhatsApp or email for now.";
+  "Online requests are not switched on for this preview yet. Send this request by email instead, or message us on WhatsApp.";
 
-async function deliver(kind: "samples" | "newsletter", data: Record<string, unknown>) {
+async function deliver(kind: "samples", data: Record<string, unknown>) {
   if (!endpoint) return false;
   try {
     const res = await fetch(endpoint, {
@@ -34,18 +34,8 @@ export async function requestSamples(_: FormState, form: FormData): Promise<Form
   if (isBot(form)) return { ok: true, message: "Thanks." };
   const { data, errors } = parseSamples(form);
   if (Object.keys(errors).length) return { ok: false, message: "A couple of things to fix.", errors, values: data };
-  if (!endpoint) return { ok: false, message: notConnected, values: data };
+  if (!endpoint) return { ok: false, message: notConnected, values: data, mailto: samplesMailto(data) };
   const sent = await deliver("samples", data);
   if (!sent) return { ok: false, message: "That did not go through. Please try again, or message us on WhatsApp.", values: data };
   return { ok: true, message: samplesThanks(data.name, data.intent) };
-}
-
-export async function joinNewsletter(_: FormState, form: FormData): Promise<FormState> {
-  if (isBot(form)) return { ok: true, message: "You're in." };
-  const { email, valid } = parseEmail(form);
-  if (!valid) return { ok: false, message: "That email doesn't look right.", errors: { email: "Check the address." } };
-  if (!endpoint) return { ok: false, message: notConnected };
-  const sent = await deliver("newsletter", { email });
-  if (!sent) return { ok: false, message: "That did not go through. Please try again." };
-  return { ok: true, message: "You're in. First email lands next month." };
 }

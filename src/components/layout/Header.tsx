@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { nav } from "@/content/site";
 
-const mobileNav = [{ href: "/", label: "Home" }, ...nav, { href: "/journal", label: "Journal" }, { href: "/faq", label: "FAQ" }];
+const mobileNav = [{ href: "/", label: "Home" }, ...nav, { href: "/faq", label: "FAQ" }];
 
 export function Header() {
   const pathname = usePathname();
