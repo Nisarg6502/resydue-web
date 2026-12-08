@@ -3,14 +3,16 @@
 /**
  * Lead capture (server build). Set LEAD_WEBHOOK_URL (Google Apps Script, Zapier,
  * Make, Formspree, a CRM inbound hook...) to receive every submission as JSON.
- * Without it, submissions are only logged on the server.
+ * Without it, submissions are only logged on the server and nobody is emailed.
+ * Sample requests are meant to land at the address in site.contact.email, so point the
+ * webhook at something that forwards each submission there.
  *
  * The GitHub Pages build swaps this module for src/lib/actions-static.ts.
  */
 
-import { isBot, parseEmail, parseSamples, samplesThanks, type FormState } from "@/lib/lead";
+import { isBot, parseSamples, samplesThanks, type FormState } from "@/lib/lead";
 
-async function deliver(kind: "samples" | "newsletter", data: Record<string, unknown>) {
+async function deliver(kind: "samples", data: Record<string, unknown>) {
   const payload = { kind, submittedAt: new Date().toISOString(), ...data };
   const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) {
@@ -39,13 +41,4 @@ export async function requestSamples(_: FormState, form: FormData): Promise<Form
   const sent = await deliver("samples", data);
   if (!sent) return { ok: false, message: "That did not go through. Please try again, or message us on WhatsApp.", values: data };
   return { ok: true, message: samplesThanks(data.name, data.intent) };
-}
-
-export async function joinNewsletter(_: FormState, form: FormData): Promise<FormState> {
-  if (isBot(form)) return { ok: true, message: "You're in." };
-  const { email, valid } = parseEmail(form);
-  if (!valid) return { ok: false, message: "That email doesn't look right.", errors: { email: "Check the address." } };
-  const sent = await deliver("newsletter", { email });
-  if (!sent) return { ok: false, message: "That did not go through. Please try again." };
-  return { ok: true, message: "You're in. First email lands next month." };
 }

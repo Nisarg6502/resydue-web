@@ -1,10 +1,14 @@
 /** Validation shared by the server action (Vercel/Node) and the static client handler (GitHub Pages). */
 
+import { site } from "@/content/site";
+
 export type FormState = {
   ok: boolean;
   message: string;
   errors?: Record<string, string>;
   values?: Record<string, string | string[]>;
+  /** Set when delivery is not connected: an email the visitor can send instead. */
+  mailto?: string;
 } | null;
 
 const clean = (v: FormDataEntryValue | null, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -43,10 +47,26 @@ export function parseSamples(form: FormData) {
   return { data, errors };
 }
 
-export function parseEmail(form: FormData) {
-  const email = clean(form.get("email"), 160);
-  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  return { email, valid };
+/**
+ * A ready-to-send email to the sales inbox. Used when online delivery is not connected,
+ * so a request still reaches the team without any third-party form service.
+ * The mockup image is left out (too large for a mailto link).
+ */
+export function samplesMailto(data: ReturnType<typeof parseSamples>["data"]) {
+  const custom = data.intent === "custom";
+  const lines = [
+    `Name: ${data.name}`,
+    `Business: ${data.business}`,
+    `Business type: ${data.businessType}`,
+    `Serves: ${data.serves.join(", ")}`,
+    `City: ${data.city}`,
+    `Phone or WhatsApp: ${data.contact}`,
+    data.volume ? `Monthly pack volume: ${data.volume}` : "",
+    data.design ? `Design: ${data.design}` : "",
+    data.designLink ? `Design link: ${data.designLink}` : "",
+  ].filter(Boolean);
+  const subject = custom ? "Custom quote request" : "Free samples request";
+  return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export const samplesThanks = (name: string, intent = "samples") =>

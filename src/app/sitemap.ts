@@ -14,7 +14,6 @@ const routes: { path: string; priority: number; freq: MetadataRoute.Sitemap[numb
   { path: "/for-owners", priority: 0.8, freq: "monthly" },
   { path: "/story", priority: 0.6, freq: "monthly" },
   { path: "/faq", priority: 0.6, freq: "monthly" },
-  { path: "/journal", priority: 0.5, freq: "weekly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

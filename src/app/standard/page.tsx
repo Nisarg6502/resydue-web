@@ -77,7 +77,7 @@ export default function StandardPage() {
                     </a>
                   ) : (
                     <span className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-linen/60 ring-1 ring-inset ring-linen/20">
-                      Publishing soon
+                      Not yet available
                     </span>
                   )}
                 </div>

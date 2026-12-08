@@ -16,9 +16,10 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.resydue.com").replace(/\/$/, ""),
   tagline: "What's left, made to hold.",
   contact: {
-    // Which of the two catalogue numbers is on WhatsApp is still to be confirmed.
-    whatsapp: "[number]",
-    email: "[address]",
+    // Confirmed by the team. WhatsApp is the second of the two catalogue numbers.
+    whatsapp: "+91 95793 21340",
+    // Also where sample and custom-quote requests are sent.
+    email: "michelle@resydue.com",
     phones: ["+91 78999 33077", "+91 95793 21340"],
     location: "Karnataka, India",
     regions: "restaurants, cafés, bakeries and cloud kitchens across India, and buyers abroad",
@@ -32,6 +33,11 @@ export const site = {
 
 /** "+91 78999 33077" → "tel:+917899933077" */
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
+
+/** "+91 95793 21340" → "https://wa.me/919579321340" */
+export const waHref = (n: string) => `https://wa.me/${n.replace(/\D/g, "")}`;
+
+export const mailHref = (address: string) => `mailto:${address}`;
 
 export const nav = [
   { href: "/products", label: "Range" },
@@ -56,7 +62,6 @@ export const footerNav = [
     links: [
       { href: "/for-owners", label: "For owners" },
       { href: "/story", label: "Our story" },
-      { href: "/journal", label: "Journal" },
       { href: "/faq", label: "FAQ" },
     ],
   },
@@ -234,12 +239,12 @@ export const coatingPage = {
 
 export const standardPage = {
   meta: {
-    title: "The Resydue Standard | Test results and certificates",
+    title: "The Resydue Standard | What we promise about every pack",
     description:
-      "Heat, leak, grease and compost results for every Resydue pack, with downloadable reports.",
+      "What a Resydue pack is made of, how it performs and where it goes next. Test reports are listed here once they are published.",
   },
   title: "If we say it, we can show it.",
-  body: "The Resydue Standard is the rule we hold ourselves to. Every claim on this website links to a test or a certificate. If it does not, it does not belong here.",
+  body: "The Resydue Standard is the rule we hold ourselves to. We do not list a claim as proven until the test or certificate behind it is published on this page.",
   promise: {
     title: "The three-line promise",
     items: [
@@ -319,6 +324,11 @@ export const storyPage = {
   },
 };
 
+/**
+ * Hidden for now (decision from the team): there is no /journal route, no nav link and
+ * no sitemap entry. The three planned articles stay here as a record. To bring the
+ * Journal back, restore src/app/journal/page.tsx from git history and re-add the links.
+ */
 export const journalPage = {
   meta: {
     title: "Journal | Short reads for busy kitchens",
@@ -332,11 +342,6 @@ export const journalPage = {
     { title: "Hot food, cold truth: how heat affects different packaging materials", tag: "Heat" },
     { title: "What “compostable” means, and the three questions to ask any supplier", tag: "End of life" },
   ],
-  newsletter: {
-    title: "Newsletter",
-    body: "One email a month. A packaging tip, a kitchen story and a new test result. Nothing else.",
-    cta: "Join the newsletter",
-  },
 };
 
 export const faqPage = {

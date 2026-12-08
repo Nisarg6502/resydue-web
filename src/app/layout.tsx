@@ -68,7 +68,12 @@ const org = {
       description: home.meta.description,
       legalName: site.company.legalName,
       address: { "@type": "PostalAddress", addressRegion: "Karnataka", addressCountry: "IN" },
-      contactPoint: site.contact.phones.map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "sales" })),
+      contactPoint: site.contact.phones.map((telephone) => ({
+        "@type": "ContactPoint",
+        telephone,
+        email: site.contact.email,
+        contactType: "sales",
+      })),
     },
     {
       "@type": "WebSite",

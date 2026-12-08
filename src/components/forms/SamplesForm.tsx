@@ -5,7 +5,7 @@ import { clearHandoff, parseHandoff, readHandoffRaw, subscribeHandoff, type Hand
 import { requestSamples } from "@/app/actions";
 import type { FormState } from "@/lib/lead";
 import { Button } from "@/components/ui/Button";
-import { samplesPage } from "@/content/site";
+import { samplesPage, site } from "@/content/site";
 
 const field =
   "block min-h-14 w-full rounded-2xl bg-linen px-5 text-base text-ink ring-1 ring-inset ring-ink/15 outline-none transition-shadow duration-200 placeholder:text-ink/35 focus:ring-2 focus:ring-terra aria-[invalid=true]:ring-terra";
@@ -197,9 +197,19 @@ export function SamplesForm() {
         </Button>
       </div>
       {state && !state.ok ? (
-        <p role="alert" className="text-sm font-semibold text-terra">
-          {state.message}
-        </p>
+        <div className="space-y-4">
+          <p role="alert" className="text-sm font-semibold text-terra">
+            {state.message}
+          </p>
+          {state.mailto ? (
+            <a
+              href={state.mailto}
+              className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-[0.95rem] font-semibold text-linen transition-[transform,background-color] duration-150 hover:bg-terra active:scale-[0.97]"
+            >
+              Email this request to {site.contact.email}
+            </a>
+          ) : null}
+        </div>
       ) : null}
     </form>
   );
